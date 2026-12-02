@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -19,38 +19,40 @@
   <body>
     <div class="page">
       <header class="hero">
-        <div class="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <div class="hero-orb hero-orb-a"></div>
+          <div class="hero-orb hero-orb-b"></div>
+          <svg class="hero-flow" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0f766e" stop-opacity="0.18" />
-                <stop offset="100%" stop-color="#b8f27a" stop-opacity="0.28" />
+              <linearGradient id="flowStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity="0" />
+                <stop offset="35%" stop-color="#2dd4bf" stop-opacity="0.85" />
+                <stop offset="70%" stop-color="#fbbf24" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
               </linearGradient>
-              <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#0f766e" stop-opacity="0" />
-                <stop offset="40%" stop-color="#14b8a6" stop-opacity="0.7" />
-                <stop offset="100%" stop-color="#b8f27a" stop-opacity="0" />
-              </linearGradient>
+              <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#5eead4" stop-opacity="0" />
+              </radialGradient>
             </defs>
-            <g class="nodes">
-              <rect x="780" y="120" width="520" height="320" rx="28" fill="url(#panel)" />
-              <rect x="820" y="170" width="180" height="18" rx="9" fill="#0c2429" opacity="0.35" />
-              <rect x="820" y="210" width="280" height="12" rx="6" fill="#0c2429" opacity="0.18" />
-              <rect x="820" y="240" width="240" height="12" rx="6" fill="#0c2429" opacity="0.14" />
-              <rect x="820" y="300" width="120" height="48" rx="24" fill="#0c2429" opacity="0.55" />
-              <rect x="960" y="300" width="120" height="48" rx="24" fill="#b8f27a" opacity="0.7" />
-              <rect x="860" y="520" width="420" height="220" rx="28" fill="url(#panel)" opacity="0.75" />
-              <circle cx="920" cy="600" r="18" fill="#14b8a6" opacity="0.8" />
-              <circle cx="1020" cy="640" r="12" fill="#0f766e" opacity="0.7" />
-              <circle cx="1120" cy="590" r="16" fill="#b8f27a" opacity="0.85" />
+            <g class="flow-paths" fill="none" stroke="url(#flowStroke)" stroke-width="1.75">
+              <path d="M-40 720 C 220 640, 360 780, 560 700 S 880 560, 1180 620 S 1400 700, 1520 640" />
+              <path d="M-20 480 C 200 400, 340 540, 540 460 S 860 300, 1160 380 S 1420 420, 1540 360" />
+              <path d="M40 240 C 260 300, 400 160, 620 230 S 940 320, 1240 200 S 1460 140, 1580 180" />
             </g>
-            <g class="flow-lines" fill="none" stroke="url(#line)" stroke-width="2.5">
-              <path d="M80 640 C 260 560, 360 720, 540 640 S 820 520, 980 560" />
-              <path d="M40 420 C 220 360, 320 500, 500 430 S 780 300, 1100 360" />
-              <path d="M120 220 C 300 280, 420 140, 620 210 S 900 280, 1280 180" />
+            <g class="flow-nodes">
+              <circle cx="280" cy="460" r="5" fill="#5eead4" />
+              <circle cx="560" cy="700" r="4" fill="#fbbf24" />
+              <circle cx="860" cy="360" r="6" fill="#5eead4" />
+              <circle cx="1180" cy="620" r="5" fill="#fbbf24" />
+              <circle cx="1240" cy="200" r="4" fill="#5eead4" />
+              <circle cx="280" cy="460" r="22" fill="url(#nodeGlow)" opacity="0.45" />
+              <circle cx="860" cy="360" r="28" fill="url(#nodeGlow)" opacity="0.35" />
             </g>
           </svg>
         </div>
+
         <div class="hero-content">
           <p class="hero-kicker">2개월 · 매주 수 15:00–17:00</p>
           <h1 class="brand">
@@ -62,7 +64,7 @@
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#apply">파티 신청하기</a>
-            <a class="btn btn-ghost" href="#curriculum">커리큘럼 보기</a>
+            <a class="btn btn-ghost" href="#examples">예시 먼저 보기</a>
           </div>
         </div>
       </header>
@@ -106,6 +108,148 @@
                 <dd>약 2~3명 · 소규모로 깊게</dd>
               </div>
             </dl>
+          </div>
+        </section>
+
+        <section id="examples" class="examples" aria-labelledby="examples-title">
+          <div class="section-inner">
+            <p class="section-label">Examples</p>
+            <h2 id="examples-title" class="section-title">이런 일을 이렇게 바꿉니다</h2>
+            <p class="section-lead">
+              거창한 시스템이 아니라, 매주 손을 타고 있는 작은 반복부터요. 취합·리포트·알림 세 가지를 미리
+              그려 봤어요.
+            </p>
+
+            <div class="case-stack">
+              <article class="case" aria-labelledby="case-collect">
+                <p class="case-tag">취합</p>
+                <h3 id="case-collect" class="case-title">팀별 현황 엑셀 취합</h3>
+                <div class="before-after" role="group" aria-label="취합 전후 비교">
+                  <div class="ba-col before">
+                    <p class="ba-label">Before</p>
+                    <p>
+                      매주 월·화에 팀별로 파일·채팅을 받아 손으로 합치고, 빠진 칸을 찾아 다시 물어봐요.
+                    </p>
+                  </div>
+                  <div class="ba-col after">
+                    <p class="ba-label">After</p>
+                    <p>
+                      양식·폴더만 맞추면 취합 초안이 나오고, 누락만 체크리스트로 남아요. 확인은 사람이
+                      해요.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="case" aria-labelledby="case-report">
+                <p class="case-tag">리포트</p>
+                <h3 id="case-report" class="case-title">주간 진행 리포트 초안</h3>
+                <div class="before-after" role="group" aria-label="리포트 전후 비교">
+                  <div class="ba-col before">
+                    <p class="ba-label">Before</p>
+                    <p>
+                      회의록·이슈·메일을 모아서 문단을 다시 쓰고, “이번 주 요약”을 매번 처음부터
+                      작성해요.
+                    </p>
+                  </div>
+                  <div class="ba-col after">
+                    <p class="ba-label">After</p>
+                    <p>
+                      원문만 넣으면 요약·리스크·다음 액션 초안이 생기고, 내가 톤만 다듬어 보내요.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="case" aria-labelledby="case-alert">
+                <p class="case-tag">알림</p>
+                <h3 id="case-alert" class="case-title">마감·누락 리마인드</h3>
+                <div class="before-after" role="group" aria-label="알림 전후 비교">
+                  <div class="ba-col before">
+                    <p class="ba-label">Before</p>
+                    <p>
+                      마감 전날 머릿속으로 목록을 떠올리며 단톡에 한 명씩 멘션하고, 가끔 빠뜨려요.
+                    </p>
+                  </div>
+                  <div class="ba-col after">
+                    <p class="ba-label">After</p>
+                    <p>
+                      기준일·담당만 정해 두면 리마인드 문구가 자동 초안되고, 보내는 순간만 내가
+                      눌러요.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="week-sample" aria-labelledby="week-sample-title">
+          <div class="section-inner">
+            <p class="section-label">Weekly taste</p>
+            <h2 id="week-sample-title" class="section-title">한 주 뒤에 남는 것</h2>
+            <p class="section-lead">
+              매주는 “배운 것”보다 “돌아가게 만든 조각”을 남기는 쪽이에요. 예를 들면 이런 식입니다.
+            </p>
+            <ol class="outcome-list">
+              <li>
+                <span class="outcome-week">1–2주</span>
+                <span
+                  >자동화할 업무 1건 + 성공 기준 한 줄. 예: “금요일 17시 전에 취합 초안이 열린다.”</span
+                >
+              </li>
+              <li>
+                <span class="outcome-week">3–4주</span>
+                <span
+                  >입력→정리→초안 출력 흐름. 예: 원본 폴더 → 표 정규화 → 요약 시트 한 장.</span
+                >
+              </li>
+              <li>
+                <span class="outcome-week">5–6주</span>
+                <span
+                  >알림·예외 한 겹. 예: 누락 담당자만 리마인드 문구 생성, 이상한 값은 사람 확인.</span
+                >
+              </li>
+              <li>
+                <span class="outcome-week">7–8주</span>
+                <span
+                  >동료 피드백으로 안정화 + 데모. 예: “다음에도 혼자 돌릴 수 있는” 짧은 운영
+                  메모.</span
+                >
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="snippets" class="snippets" aria-labelledby="snippets-title">
+          <div class="section-inner">
+            <p class="section-label">Prompt &amp; flow</p>
+            <h2 id="snippets-title" class="section-title">프롬프트·워크플로 맛보기</h2>
+            <p class="section-lead">
+              파티에서는 이런 조각을 내 업무에 맞게 고쳐 가며 씁니다. 그대로 복붙해도 되고, 이름만 바꿔도
+              돼요.
+            </p>
+
+            <div class="snippet-stack">
+              <figure class="snippet">
+                <figcaption>업무 분해 프롬프트 (샘플)</figcaption>
+                <pre><code>역할: 내 반복 업무를 자동화 가능한 단계로 쪼개 줘.
+업무: (예: 매주 팀별 진행현황 엑셀 취합)
+제약: 사람 확인이 필요한 단계는 표시해.
+출력: 1) 단계 목록 2) 입력/출력 3) 예외 상황</code></pre>
+              </figure>
+
+              <figure class="snippet">
+                <figcaption>미니 워크플로 스케치 (취합 → 리포트 → 알림)</figcaption>
+                <pre><code>[입력] 팀별 시트 / 채팅 요약
+   ↓  정규화 · 누락 표시
+[중간] 취합표 초안
+   ↓  요약 · 리스크 · 다음 액션
+[출력] 주간 리포트 초안
+   ↓  마감 D-1 기준
+[알림] 담당자별 리마인드 문구</code></pre>
+              </figure>
+            </div>
           </div>
         </section>
 
